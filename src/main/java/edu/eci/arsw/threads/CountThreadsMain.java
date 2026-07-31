@@ -12,7 +12,12 @@ package edu.eci.arsw.threads;
 public class CountThreadsMain {
     
     public static void main(String a[]){
-        
+        CountThread h1 = new CountThread(0,99);
+        h1.start();
+        CountThread h2 = new CountThread(99,199);
+        h2.start();
+        CountThread h3 = new CountThread(199,299);
+        h3.start();
     }
     
 }
