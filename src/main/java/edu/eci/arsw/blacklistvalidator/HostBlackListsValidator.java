@@ -6,6 +6,8 @@
 package edu.eci.arsw.blacklistvalidator;
 
 import edu.eci.arsw.spamkeywordsdatasource.HostBlacklistsDataSourceFacade;
+import edu.eci.arsw.threads.SearchInBlackListThread;
+
 import java.util.LinkedList;
 import java.util.List;
 import java.util.logging.Level;
@@ -30,12 +32,44 @@ public class HostBlackListsValidator {
      * @return  Blacklists numbers where the given host's IP address was found.
      */
     public List<Integer> checkHost(String ipaddress, int N){
+
+        HostBlacklistsDataSourceFacade skds=HostBlacklistsDataSourceFacade.getInstance();
+
+        int servers = skds.getRegisteredServersCount();
+        int serverCapacity = servers / N;
+        int waste = servers % N;
+
+        SearchInBlackListThread[] threads = new SearchInBlackListThread[N];
+
+        int start=0;
+        for(int i=0;i<N;i++){
+            int end = start + serverCapacity;
+            if (i == N-1){
+                end += waste;
+            }
+            threads[i] = new SearchInBlackListThread(start, end, ipaddress);
+            threads[i].start();
+            start = end;
+
+        }
+
+        try {
+            for (int i = 0; i < N; i++) {
+                threads[i].join();
+            }
+        } catch (InterruptedException ex) {
+
+            // NO SE QUE PONER ACA
+        }
+
+
+
         
         LinkedList<Integer> blackListOcurrences=new LinkedList<>();
         
         int ocurrencesCount=0;
         
-        HostBlacklistsDataSourceFacade skds=HostBlacklistsDataSourceFacade.getInstance();
+
         
         int checkedListsCount=0;
         
