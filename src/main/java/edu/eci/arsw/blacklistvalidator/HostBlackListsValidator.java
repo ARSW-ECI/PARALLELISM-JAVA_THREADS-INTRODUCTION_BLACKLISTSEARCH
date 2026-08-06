@@ -62,12 +62,8 @@ public class HostBlackListsValidator {
         }
 
 
-
-        
         LinkedList<Integer> blackListOcurrences=new LinkedList<>();
         int ocurrencesCount=0;
-        
-
 
         for (int i = 0; i < N; i++) {
             List<Integer> threadAparitions = threads[i].getApparitions();
