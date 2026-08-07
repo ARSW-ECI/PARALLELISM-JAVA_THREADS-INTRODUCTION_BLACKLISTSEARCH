@@ -25,6 +25,11 @@
 	3. Ejecute y revise la salida por pantalla. 
 	4. Cambie el incio con 'start()' por 'run()'. Cómo cambia la salida?, por qué?.
 
+Cuando ejecutamos con el start observamos que se ejecutan los 3 hilos simultaneamente por lo que se ven los numeros del 1 al 299 desordenados, por otro lado cuando ejecutamos el run vemos que se ejecuta el codigo ordenadamente, es decir, desde el 1 al 299 en orden
+![](img/parte1_start.png)
+
+![](img/parte1_run.png)
+
 **Parte II - Ejercicio Black List Search**
 
 
@@ -78,15 +83,28 @@ Al iniciar el programa ejecute el monitor jVisualVM, y a medida que corran las p
 
 Con lo anterior, y con los tiempos de ejecución dados, haga una gráfica de tiempo de solución vs. número de hilos. Analice y plantee hipótesis con su compañero para las siguientes preguntas (puede tener en cuenta lo reportado por jVisualVM):
 
+### Ejecucion
+![](img/Visualvm.png)
+![](img/VisualVm1.png)
+![](img/visualvm2.png)
+
+En esta parte vimos que no siempre meter más hilos hace que el programa sea mejor. Con 1 hilo la validación fue más lenta, y cuando usamos un número de hilos cercano a los núcleos del computador se notó la mejor respuesta. Pero al subir demasiado, como con 50 o 100 hilos, ya no mejoró tanto y hasta se notó más carga en CPU y memoria por la sobrecarga de crear y coordinar tantos hilos. En general, aprendimos que el paralelismo ayuda, pero hay que usarlo con medida porque también tiene costo.
+
 **Parte IV - Ejercicio Black List Search**
 
 1. Según la [ley de Amdahls](https://www.pugetsystems.com/labs/articles/Estimating-CPU-Performance-using-Amdahls-Law-619/#WhatisAmdahlsLaw?):
 
 	![](img/ahmdahls.png), donde _S(n)_ es el mejoramiento teórico del desempeño, _P_ la fracción paralelizable del algoritmo, y _n_ el número de hilos, a mayor _n_, mayor debería ser dicha mejora. Por qué el mejor desempeño no se logra con los 500 hilos?, cómo se compara este desempeño cuando se usan 200?. 
 
+RTA: La ley de Amdahl indica que el rendimiento mejora al aumentar el número de hilos, pero solo hasta cierto límite. Esto ocurre porque siempre existe una parte del algoritmo que debe ejecutarse de forma secuencial. Por ello, usar 500 hilos no ofrece una mejora mucho mayor que usar 200 hilos, ya que la sobrecarga de administrar tantos hilos reduce el beneficio obtenido.
 2. Cómo se comporta la solución usando tantos hilos de procesamiento como núcleos comparado con el resultado de usar el doble de éste?.
 
+RTA: Cuando el número de hilos coincide con el de núcleos, el procesador trabaja de forma más eficiente. En cambio, al usar el doble de hilos, el sistema debe alternar entre ellos, generando cambios de contexto que aumentan la sobrecarga y pueden disminuir el rendimiento. Por ello, normalmente es mejor utilizar un número de hilos cercano al de núcleos disponibles.
+
 3. De acuerdo con lo anterior, si para este problema en lugar de 100 hilos en una sola CPU se pudiera usar 1 hilo en cada una de 100 máquinas hipotéticas, la ley de Amdahls se aplicaría mejor?. Si en lugar de esto se usaran c hilos en 100/c máquinas distribuidas (siendo c es el número de núcleos de dichas máquinas), se mejoraría?. Explique su respuesta.
+
+RTA: Si en lugar de usar 100 hilos en una sola CPU se utilizaran 100 máquinas, la ley de Amdahl seguiría aplicándose porque la parte secuencial del algoritmo no desaparece. Si cada máquina tuviera varios núcleos, el rendimiento podría mejorar, pero estaría limitado por la comunicación entre las máquinas y la sincronización de los datos. Por esta razón, el aumento del desempeño no sería proporcional al número de máquinas utilizadas.
+
 
 
 
