@@ -9,6 +9,18 @@ package edu.eci.arsw.threads;
  *
  * @author hcadavid
  */
-public class CountThread {
+public class CountThread extends Thread{
+    private int limite1;
+    private int limite2;
+    public CountThread (int limite1, int limite2) {
+        this.limite1 = limite1;
+        this.limite2 = limite2;
+    }
+    @Override
+    public void run () {
+        for (int i = limite1; i <= limite2; i++) {
+            System.out.print(i+" ");
+        }
+    }
     
 }
